@@ -1,0 +1,50 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      discovery:  # ① “구버전 방식” 유지 (권장)
+        locator:
+          enabled: true
+          lower-case-service-id: true
+    # routes 생략 가능  
+    
+#      server:     # ② Spring Cloud 2023 이후
+#        webflux:
+#          discovery:
+#            locator:
+#              enabled: true
+#              lower-case-service-id: true
+#    # routes 명시해야 함  
+#      routes:
+#        - id: service-user
+#          uri: lb://SERVICE-USER
+#          predicates:
+#            - Path=/service-user/**
+#          filters:
+#            - StripPrefix=1    
+    
+#  spring.cloud.gateway.discovery는 “구버전 방식” 유지 (권장), spring.cloud.gateway.server는  Spring Cloud 2023 이후부터 적용되고 routes 명시해야 함.  2개 동시에 적용하면 호환 가능
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    reactor.netty: DEBUG
+
+# Front end 서버 URL    
+vue:
+  server:
+    url: http://localhost:5173
+    
+react:
+  server:
+    url: http://localhost:3000    

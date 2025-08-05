@@ -1,0 +1,33 @@
+server:
+#  port: 8081
+  port: 0   # 포트를 동적으로 할당하는 경우. 동적으로 할당되는 포트 번호는 Eureka 대시보드의 인스턴스 링크를 클릭하면 동적으로 할당되는 포트 번호를 확인할 수 있다. 
+
+spring:
+  application:
+    name: service-user
+# 라우팅 하지 않는 경우   http://localhost:8081/users
+# 라우팅 하는 경우       http://localhost:8000/service-user/users
+
+  # mariadb datasource 지정
+  datasource:
+    url: jdbc:mariadb://localhost:3306/test
+    username: root
+    password: 311029
+    driver-class-name: org.mariadb.jdbc.Driver
+  # mybatis 설정
+  mybatis:
+    mapper-locations: classpath:/com/moneyverse/user/mapper/*.xml
+    type-aliases-package: com.example.common.dto    
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+
+logging:
+  level:
+    root: INFO
+    com.example.user: DEBUG
